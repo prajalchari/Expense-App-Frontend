@@ -1,0 +1,20 @@
+import { useContext } from "react";
+import UserContext from "../context/UserContext";
+
+import { Navigate } from "react-router-dom";
+
+export default function PrivateRoute({allowedRoles, children}){
+    console.log(allowedRoles);
+    const token = localStorage.getItem('token');
+    const {user, isLoggedIn} = useContext(UserContext);
+    if(token && !isLoggedIn){ //handle page reload || to handle change url in the address bar 
+       return <p>Loading...</p>
+    }else if(token && allowedRoles.includes(user.role)){
+        return children;
+    }else if(token && !allowedRoles.includes(user.role)){
+        //return <Navigate to="/unauthorized" />
+        return <h2>Unauthorized</h2>
+    } else{
+        return <Navigate to="/login" />
+    }
+}
